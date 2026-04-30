@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: #101820;
+    color: white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .layout-container {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.5rem;
+  }
+
+  .day-container {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @media (min-width: 768px) {
+    .day-container {
+      gap: 2rem;
+    }
+  }
+
+  /* Glassmorphism Card */
+  .card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    border-color: rgba(254, 231, 21, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .chart-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .photo-display {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .input-base {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: white;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  
+  .input-base:focus {
+    border-color: #FEE715;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(254, 231, 21, 0.1);
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade {
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Glow effects */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(254, 231, 21, 0.3);
+}
+
+.drop-shadow-glow {
+  filter: drop-shadow(0 0 10px rgba(254, 231, 21, 0.5));
+}
+
+.lightning-bolt {
+  filter: drop-shadow(0 0 8px rgba(254, 231, 21, 0.8));
+}
+
+/* Custom scrollbar with vendor prefixes fixed */
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #101820;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1e272e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #FEE715;
+}
+
+.heatmap-bg {
+  transition: background-color 0.3s ease;
+}
+
+.glass-nav {
+  background: rgba(16, 24, 32, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+:root {
+  background-color: #101820;
+  color: white;
+}
